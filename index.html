@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>music streaming website</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    
+    <ul class="nav-links">
+      <li>Home</li>
+      <li>Browse</li>
+      <li>About</li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="tunify logo.png" alt="Spotify Logo" />
+        <span>TUNIFY</span>
+      </div>
+      <ul>
+        <li onclick="loadPlaylist('tamil')"> TAMIL</li>
+        <li onclick="loadPlaylist('telugu')">TELUGU</li>
+        <li onclick="loadPlaylist('hindi')"> HINDI</li>
+      </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <h2 id="playlist-title">Select a Playlist</h2>
+
+      <!-- Add Song Form -->
+      <div class="add-song-form">
+        <input type="text" id="song-title" placeholder="Song title" />
+        <input type="text" id="song-src" placeholder="Path or URL (e.g., assets/songs/song.mp3)" />
+        <button onclick="addSong()">➕ Add Song</button>
+      </div>
+
+      <div class="playlist" id="playlist-container"></div>
+      <br>
+      <hr><hr>
+      <br>
+
+      <!-- AD BLOCK -->
+      <h2>Advertisement</h2>
+      <div class="ad-block">
+        <iframe width="100%" height="200" src="https://www.youtube.com/embed/rsJ-LGpE7Lc" 
+          frameborder="0" allowfullscreen></iframe>
+      </div>
+<br>
+<hr><hr>
+<br>
+      <!-- SLIDING INFO BOX -->
+   <h2>Featured Artists</h2>
+<div class="manual-slider">
+  <button class="prev" onclick="prevSlide()">⏮️</button>
+
+  <div class="slider-window">
+    <div class="slider-images" id="sliderImages">
+      <img src="image1.jpg" alt="Album 1" />
+      <img src="image2.jpg" alt="Album 2" />
+      <img src="image3.jpg" alt="Album 3" />
+    </div>
+  </div>
+
+  <button class="next" onclick="nextSlide()">⏭️</button>
+</div>
+
+
+
+    <!-- PLAYER -->
+    <footer class="player">
+      <div class="track-info" id="track-info">No song playing</div>
+      <div class="controls">
+        <button id="masterPlay">▶️</button>
+      </div>
+      <audio id="audio-player"></audio>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,251 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  color: white;
+  background-color: #121212;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  grid-template-rows: auto 1fr 80px;
+  grid-template-areas:
+    "navbar navbar"
+    "sidebar main"
+    "player player";
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* NAVBAR */
+.navbar {
+  grid-area: navbar;
+  background-color: #2b2a2a;
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links li {
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.nav-links li:hover {
+  color: #1db954;
+}
+
+/* SIDEBAR */
+.sidebar {
+  grid-area: sidebar;
+  background-color: #000;
+  padding: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.logo img {
+  width: 32px;
+  height: 32px;
+}
+
+.logo span {
+  font-size: 20px;
+  color: #1DB954;
+  font-weight: bold;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  margin-bottom: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.sidebar li:hover {
+  color: #1db954;
+}
+
+/* MAIN CONTENT */
+.main-content {
+  grid-area: main;
+  padding: 20px;
+  overflow-y: auto;
+  background-color: #181818;
+}
+
+.playlist {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.song {
+  background-color: #282828;
+  padding: 15px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.play-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: white;
+  cursor: pointer;
+}
+
+/* ADD SONG */
+.add-song-form {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0 20px;
+}
+
+.add-song-form input {
+  padding: 8px;
+  width: 200px;
+  border: none;
+  border-radius: 4px;
+}
+
+.add-song-form button {
+  padding: 8px 12px;
+  background-color: #1db954;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.add-song-form button:hover {
+  background-color: #17a44b;
+}
+
+/* AD BLOCK */
+.ad-block {
+  margin-top: 20px;
+  border: 2px solid #1db954;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* SLIDING BOX */
+.slide-toggle {
+  background: none;
+  color: white;
+  border: none;
+  font-size: 18px;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+.sliding-window {
+  max-height: 0;
+  overflow: hidden;
+  background-color: #202020;
+  margin-top: 10px;
+  padding: 0 15px;
+  transition: max-height 0.4s ease-out;
+  border-radius: 6px;
+}
+
+.sliding-window.open {
+  max-height: 150px;
+  padding: 15px;
+}
+
+/* PLAYER */
+.player {
+  grid-area: player;
+  background-color: #282828;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+}
+
+.controls button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  margin: 0 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.controls button:hover {
+  color: #1DB954;
+}
+
+
+/* CLICKABLE IMAGE SLIDER */
+.manual-slider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+.slider-window {
+  width: 100%;
+  max-width: 600px;
+  height: 250px;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: #000;
+}
+
+.slider-images {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.slider-images img {
+  width: 330px;
+  height: 240px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.manual-slider .prev,
+.manual-slider .next {
+  background-color: #0a0a0a;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  font-size: 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.manual-slider .prev:hover,
+.manual-slider .next:hover {
+  background-color: #202120;
+}
